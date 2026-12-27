@@ -20,3 +20,10 @@ Only then use "Recovery: Install" (flashes recovery_a and recovery_b).
 ## Expected first-build status
 Likely working: flashing, backup/restore, file manager, wipe/format, ADB, fastbootd, plugins, root manager.
 Needs checking on the 8T: touch (different panel than 8 Pro), decryption, Wi-Fi, audio, fingerprint, mobile data.
+
+## Device-specific correctness
+
+The port sets the 8T codename (`kebab`), 1080x2400 resolution, 450 density, KB2001/KB2002/KB2003/KB2005/KB2007
+model identifiers, and OnePlus 8T product identity. The first build retains the 8 Pro recovery tree's prebuilt
+OxygenOS kernel until 8T-specific `dtb.img` and `dtbo.img` overrides are supplied in `overlay/`. Do not flash
+until a temporary `fastboot boot` test passes display, touch and decryption.

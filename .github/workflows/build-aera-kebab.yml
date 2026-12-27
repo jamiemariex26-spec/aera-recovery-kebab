@@ -50,6 +50,16 @@ jobs:
       - name: Port 8 Pro tree to 8T
         run: bash ./port_kebab.sh "$SRC"
 
+      - name: Verify OnePlus 8T build identity
+        run: |
+          cd $SRC/device/oneplus/kebab
+          grep -q 'TARGET_SCREEN_WIDTH := 1080' BoardConfig.mk
+          grep -q 'TARGET_SCREEN_HEIGHT := 2400' BoardConfig.mk
+          grep -q 'TARGET_SCREEN_DENSITY := 450' BoardConfig.mk
+          grep -q 'kebab,OnePlus8T,KB2001,KB2002,KB2003,KB2005,KB2007' BoardConfig.mk
+          test -f twrp_kebab.mk
+          grep -q 'OnePlus 8T' twrp_kebab.mk
+
       - name: Build recovery image
         run: |
           cd $SRC
