@@ -1,2 +1,22 @@
-# aera-recovery-kebab
-Unofficial AERA Recovery port kit for the OnePlus 8T (kebab).
+# AERA Recovery – OnePlus 8T (kebab) port kit (UNOFFICIAL, UNTESTED)
+
+Ports AERA Recovery (https://github.com/AERA-Recovery) from its OnePlus 8 Pro (instantnoodlep) tree to the 8T.
+Same SM8250 platform, SDX55 modem, OxygenOS 13 kernel and A/B recovery partition – the main differences are
+the screen (1080x2400 vs 1440x3168), model names, and possibly the display/touch DTBO.
+
+## Build in the cloud (no PC setup)
+1. Create a new GitHub repo and upload everything in this folder (keep `.github/workflows`).
+2. Repo → Actions → "Build AERA Recovery for OnePlus 8T" → Run workflow.
+3. Takes ~2–5 hours. Result: Releases → `AERA-…kebab….img` + SHA256SUMS.txt.
+   If it fails with "No space left on device", the source outgrew GitHub's free runner – build on a Linux PC
+   with 150 GB free instead: `repo init/sync` per the AERA manifest README, then `./port_kebab.sh <src>` and
+   `lunch twrp_kebab-bp2a-eng && mka adbd recoveryimage`.
+
+## Test safely (Kebab ROM Studio → "Recovery: Try (temporary)")
+`fastboot boot AERA-....img` – runs once, nothing is written. Check in this order:
+display → touch → ADB → slot → decryption (enter PIN) → MTP → fastbootd → sideload → Wi-Fi → audio.
+Only then use "Recovery: Install" (flashes recovery_a and recovery_b).
+
+## Expected first-build status
+Likely working: flashing, backup/restore, file manager, wipe/format, ADB, fastbootd, plugins, root manager.
+Needs checking on the 8T: touch (different panel than 8 Pro), decryption, Wi-Fi, audio, fingerprint, mobile data.
