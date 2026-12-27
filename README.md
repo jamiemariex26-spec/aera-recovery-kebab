@@ -27,3 +27,11 @@ The port sets the 8T codename (`kebab`), 1080x2400 resolution, 450 density, KB20
 model identifiers, and OnePlus 8T product identity. The first build retains the 8 Pro recovery tree's prebuilt
 OxygenOS kernel until 8T-specific `dtb.img` and `dtbo.img` overrides are supplied in `overlay/`. Do not flash
 until a temporary `fastboot boot` test passes display, touch and decryption.
+
+## Dual ROM / A-B slots
+
+The recovery uses AERA's existing **Reboot → Active Boot Slot** controls as the dual-ROM option. It can display
+the active slot and mark slot A or B active; it does not install a second ROM, create separate userdata, or
+make two arbitrary ROMs compatible. Both slots share userdata, so switching ROMs can cause app-data or
+encryption incompatibilities. Only switch to a slot containing a complete, compatible system, and keep a
+working backup/restore path. The switch confirmation warns about the risk and requires acknowledgement.

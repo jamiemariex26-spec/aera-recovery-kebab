@@ -57,6 +57,9 @@ jobs:
           grep -q 'TARGET_SCREEN_HEIGHT := 2400' BoardConfig.mk
           grep -q 'TARGET_SCREEN_DENSITY := 450' BoardConfig.mk
           grep -q 'kebab,OnePlus8T,KB2001,KB2002,KB2003,KB2005,KB2007' BoardConfig.mk
+          grep -q '^AB_OTA_UPDATER := true$' BoardConfig.mk
+          grep -q '^AERA_AB_DEVICE_WITH_RECOVERY_PARTITION := 1$' aera_kebab.mk
+          grep -q '^    export AERA_AB_DEVICE=1$' vendorsetup.sh
           test -f twrp_kebab.mk
           grep -q 'OnePlus 8T' twrp_kebab.mk
 
@@ -89,4 +92,5 @@ jobs:
           files: dist/*
           body: |
             Unofficial AERA Recovery port for the OnePlus 8T (kebab), ported from AERA's OnePlus 8 Pro tree.
+            Includes the A/B active-slot switcher. This switches boot slots; it does not provide isolated userdata or guarantee both slots contain compatible ROMs.
             UNTESTED. Try with `fastboot boot` first - do not flash until display, touch and decryption work.

@@ -71,6 +71,20 @@ sed -i \
   -e 's/instantnoodlep/kebab/g' \
   AndroidProducts.mk
 
+# Require the A/B boot-slot support that powers the recovery slot switcher.
+grep -q '^AB_OTA_UPDATER := true$' BoardConfig.mk || {
+  echo "ERROR: A/B OTA support is not enabled for kebab" >&2
+  exit 1
+}
+grep -q '^AERA_AB_DEVICE_WITH_RECOVERY_PARTITION := 1$' aera_kebab.mk || {
+  echo "ERROR: AERA A/B recovery support is not enabled for kebab" >&2
+  exit 1
+}
+grep -q '^    export AERA_AB_DEVICE=1$' vendorsetup.sh || {
+  echo "ERROR: AERA A/B device identity is not enabled for kebab" >&2
+  exit 1
+}
+
 # Optional 8T DTB/DTBO override files placed in the repository's overlay directory.
 mkdir -p prebuilt
 for f in dtb.img dtbo.img; do
